@@ -38,6 +38,36 @@
   .flow { counter-reset: step; list-style: none; padding: 0; }
   .flow li { counter-increment: step; padding: 8px 12px 8px 44px; position: relative; border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; }
   .flow li::before { content: counter(step); position: absolute; left: 12px; top: 8px; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; }
+
+  /* ---------- Demo: partner schools logo strip ---------- */
+  .demo-tag { background: var(--accent-soft); color: var(--accent); }
+  .marquee {
+    --logo-h: 56px; --speed: 45s;
+    position: relative; overflow: hidden; padding: 10px 0; margin: 0 -28px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee + .marquee { margin-top: 14px; }
+  .track { display: flex; width: max-content; gap: 24px; animation: scroll var(--speed) linear infinite; }
+  .marquee.reverse .track { animation-direction: reverse; }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 12px)); } }
+  .logo {
+    flex: none; height: calc(var(--logo-h, 56px) + 24px); min-width: 150px; padding: 12px 18px;
+    border: 1px solid var(--line); border-radius: 12px; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    filter: grayscale(1); opacity: .65; transition: filter .3s, opacity .3s, transform .3s, box-shadow .3s;
+  }
+  .logo:hover { filter: none; opacity: 1; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(30, 60, 110, .12); }
+  .logo img { height: var(--logo-h, 56px); width: auto; max-width: 170px; object-fit: contain; }
+  .strip-actions { text-align: center; margin-top: 24px; }
+  button.see-all { font: inherit; font-size: 15px; font-weight: 500; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 10px 24px; cursor: pointer; }
+  button.see-all:hover { background: #2259b8; }
+  .logo-grid { display: none; margin-top: 20px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+  .logo-grid.open { display: grid; }
+  .logo-grid .logo { filter: none; opacity: 1; min-width: 0; }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } .marquee { overflow-x: auto; } }
+  @media (max-width: 600px) { .marquee { --logo-h: 44px; --speed: 35s; margin: 0 -20px; } .logo { min-width: 120px; padding: 8px 12px; } }
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 20px 40px; }
   @media (max-width: 600px) { section { padding: 20px; } th, td { padding: 8px; } }
 </style>
@@ -71,6 +101,18 @@
       <li>The core idea (5 virtues: integrity, compassion, courage, respect, gratitude) is clear and meaningful.</li>
       <li>Strong credibility signals: a psychologist quote, an educator quote, a supporter logo and a large wall of partner pre-school logos.</li>
     </ul>
+  </section>
+
+
+  <section id="demo-logo-strip">
+    <h2>Demo: partner schools logo strip <span class="tag demo-tag">Layout demo</span></h2>
+    <p>Replaces the long “Select SSDB Schools” logo grid with two slowly moving rows. Hover to pause and see a logo in colour. The button opens the full list so parents can still find their school.</p>
+    <div class="marquee" id="row1"><div class="track"></div></div>
+    <div class="marquee reverse" id="row2"><div class="track"></div></div>
+    <div class="strip-actions">
+      <button class="see-all" id="seeAll" aria-expanded="false" aria-controls="logoGrid">See all partner schools</button>
+    </div>
+    <div class="logo-grid" id="logoGrid"></div>
   </section>
 
   <section>
@@ -168,5 +210,60 @@
 </main>
 
 <footer>Independent review of the public home page of mindfulvirtues.com.</footer>
+<script>
+  /* Partner school logos (from the "Select SSDB Schools" section of mindfulvirtues.com).
+     Replace "Partner school N" with the school's name for better accessibility. */
+  const schools = [
+    { name: "Partner school 1", img: "https://static.wixstatic.com/media/fe2e73_665cb3a4b70c4cd4b13176e9e3d2d7be~mv2.png" },
+    { name: "Partner school 2", img: "https://static.wixstatic.com/media/fe2e73_4bcea10d9c944d99a023115891d4db77~mv2.png" },
+    { name: "Partner school 3", img: "https://static.wixstatic.com/media/fe2e73_c5db090ae8fc450582ee66cb0d2a60cc~mv2.png" },
+    { name: "Partner school 4", img: "https://static.wixstatic.com/media/fe2e73_a4e3cf6ac7ba492c896739672de372d1~mv2.png" },
+    { name: "Partner school 5", img: "https://static.wixstatic.com/media/fe2e73_7aacdb78072c451a935367af5ab82374~mv2.png" },
+    { name: "Partner school 6", img: "https://static.wixstatic.com/media/fe2e73_26f1d1e34ddd49a29c43aec65036ceed~mv2.png" },
+    { name: "Partner school 7", img: "https://static.wixstatic.com/media/fe2e73_f9411bb8d079480c8cc077520f4b93f9~mv2.png" },
+    { name: "Partner school 8", img: "https://static.wixstatic.com/media/fe2e73_6bffb9ef1069425f9499877ede8c50fd~mv2.png" },
+    { name: "Partner school 9", img: "https://static.wixstatic.com/media/fe2e73_871059f4cdd0442280587be4371012b4~mv2.png" },
+    { name: "Partner school 10", img: "https://static.wixstatic.com/media/fe2e73_2808b326ef634097965b70d8882ed880~mv2.png" },
+    { name: "Partner school 11", img: "https://static.wixstatic.com/media/fe2e73_52795d90e4bb4c278e9d953e21be41bc~mv2.png" },
+    { name: "Partner school 12", img: "https://static.wixstatic.com/media/fe2e73_700e8a5673724cfe8c9dcb138eb5b5e2~mv2.png" },
+    { name: "Partner school 13", img: "https://static.wixstatic.com/media/fe2e73_f3ded7cca4df42c0a25a36c2d052975d~mv2.png" },
+    { name: "Partner school 14", img: "https://static.wixstatic.com/media/fe2e73_25f1ab1a42c74e40bbacdf7977c9793d~mv2.png" },
+    { name: "Partner school 15", img: "https://static.wixstatic.com/media/fe2e73_802e6342f85e419d8b868988eb94f77f~mv2.png" },
+    { name: "Partner school 16", img: "https://static.wixstatic.com/media/fe2e73_e401b1f764774e63ae6176fecc19c2e2~mv2.png" },
+    { name: "Partner school 17", img: "https://static.wixstatic.com/media/fe2e73_75b27380a758494c82c345662239e704~mv2.png" },
+    { name: "Partner school 18", img: "https://static.wixstatic.com/media/fe2e73_7f01eb370948427ea6802f5375dbe83b~mv2.png" },
+    { name: "Partner school 19", img: "https://static.wixstatic.com/media/fe2e73_f59a4d117eb14089ab9bf6e24760e6be~mv2.png" },
+    { name: "Partner school 20", img: "https://static.wixstatic.com/media/fe2e73_4bdc80ae35164460b63ea83013f8dd58~mv2.png" },
+    { name: "Partner school 21", img: "https://static.wixstatic.com/media/fe2e73_8d1ffd23640547ea90231daef12bd778~mv2.png" },
+    { name: "Partner school 22", img: "https://static.wixstatic.com/media/fe2e73_be62f4a89ba449c4a642a85f9ceba697~mv2.png" },
+    { name: "Partner school 23", img: "https://static.wixstatic.com/media/fe2e73_fb2bee043b8e4a5fb5931aa974639574~mv2.png" },
+    { name: "Partner school 24", img: "https://static.wixstatic.com/media/fe2e73_95a2fc692a7c4d95bccc7f09ec6877bc~mv2.png" },
+    { name: "Partner school 25", img: "https://static.wixstatic.com/media/fe2e73_428c68b2943b4a35ac7c1e67d853b1f0~mv2.png" }
+  ];
+
+  function card(s, decorative) {
+    const el = document.createElement("div");
+    el.className = "logo";
+    if (decorative) el.setAttribute("aria-hidden", "true");
+    const img = document.createElement("img");
+    img.src = s.img; img.alt = decorative ? "" : s.name;
+    el.appendChild(img);
+    return el;
+  }
+  const half = Math.ceil(schools.length / 2);
+  [["row1", schools.slice(0, half)], ["row2", schools.slice(half)]].forEach(([id, list]) => {
+    const track = document.querySelector("#" + id + " .track");
+    list.forEach(s => track.appendChild(card(s, false)));
+    list.forEach(s => track.appendChild(card(s, true)));  // copy for the seamless loop
+  });
+  const grid = document.getElementById("logoGrid");
+  schools.forEach(s => grid.appendChild(card(s, false)));
+  const btn = document.getElementById("seeAll");
+  btn.addEventListener("click", () => {
+    const open = grid.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+    btn.textContent = open ? "Hide full list" : "See all partner schools";
+  });
+</script>
 </body>
 </html>
