@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mindfulvirtues.com — Website Review &amp; Suggestions</title>
+<meta name="description" content="A review of the Mindful Virtues homepage with prioritised suggestions for content, design, accessibility, SEO and performance.">
+<style>
+  :root {
+    --ink: #1f2933; --muted: #5b6875; --line: #e3e8ee; --bg: #f7f9fb;
+    --accent: #2f6fdb; --accent-soft: #e8f0fd; --warn: #b4541a; --warn-soft: #fdf0e6; --ok: #1d7a52; --ok-soft: #e6f5ee;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: linear-gradient(135deg, #2f6fdb, #4f9be8); color: #fff; padding: 56px 20px 48px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header .wrap { padding: 0; }
+  header p.kicker { margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+  header h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 40px); line-height: 1.2; }
+  header p.meta { margin: 0; opacity: .9; }
+  header a { color: #fff; }
+  main { padding: 32px 0 64px; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px; margin: 0 0 20px; }
+  h2 { margin: 0 0 12px; font-size: 22px; line-height: 1.3; }
+  h2 .num { display: inline-block; min-width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 15px; margin-right: 8px; vertical-align: 2px; }
+  ul, ol { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 3px; }
+  .tag.high { background: var(--warn-soft); color: var(--warn); }
+  .good { border-left: 4px solid var(--ok); }
+  .good h2 { color: var(--ok); }
+  .top { border: 2px solid var(--accent); }
+  .top ol li { font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { background: var(--bg); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  code { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 14px; }
+  .flow { counter-reset: step; list-style: none; padding: 0; }
+  .flow li { counter-increment: step; padding: 8px 12px 8px 44px; position: relative; border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; }
+  .flow li::before { content: counter(step); position: absolute; left: 12px; top: 8px; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; }
+
+  /* ---------- Demo: partner schools logo strip ---------- */
+  .demo-tag { background: var(--accent-soft); color: var(--accent); }
+  .marquee {
+    --logo-h: 56px; --speed: 45s;
+    position: relative; overflow: hidden; padding: 10px 0; margin: 0 -28px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee + .marquee { margin-top: 14px; }
+  .track { display: flex; width: max-content; gap: 24px; animation: scroll var(--speed) linear infinite; }
+  .marquee.reverse .track { animation-direction: reverse; }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 12px)); } }
+  .logo {
+    flex: none; height: calc(var(--logo-h, 56px) + 24px); min-width: 150px; padding: 12px 18px;
+    border: 1px solid var(--line); border-radius: 12px; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    filter: grayscale(1); opacity: .65; transition: filter .3s, opacity .3s, transform .3s, box-shadow .3s;
+  }
+  .logo:hover { filter: none; opacity: 1; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(30, 60, 110, .12); }
+  .logo img { height: var(--logo-h, 56px); width: auto; max-width: 170px; object-fit: contain; }
+  .strip-actions { text-align: center; margin-top: 24px; }
+  button.see-all { font: inherit; font-size: 15px; font-weight: 500; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 10px 24px; cursor: pointer; }
+  button.see-all:hover { background: #2259b8; }
+  .logo-grid { display: none; margin-top: 20px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+  .logo-grid.open { display: grid; }
+  .logo-grid .logo { filter: none; opacity: 1; min-width: 0; }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } .marquee { overflow-x: auto; } }
+  @media (max-width: 600px) { .marquee { --logo-h: 44px; --speed: 35s; margin: 0 -20px; } .logo { min-width: 120px; padding: 8px 12px; } }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 20px 40px; }
+  @media (max-width: 600px) { section { padding: 20px; } th, td { padding: 8px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">Website review</p>
+    <h1>mindfulvirtues.com — Suggestions for Improvement</h1>
+    <p class="meta">Reviewed 17 Dec 2026 · Home page, desktop view · <a href="https://www.mindfulvirtues.com">www.mindfulvirtues.com</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="top">
+    <h2>Top 5 to do first</h2>
+    <ol>
+      <li>Remove “visit us in 2023”, update the © year, and fix the “February workshops” → “Registration closed” dead end.</li>
+      <li>Rewrite the hero: one headline, say who it’s for, two clear buttons.</li>
+      <li>Add a visible navigation menu and a dedicated 5 Virtues section.</li>
+      <li>Move the book series up the page with a real “Shop the books” button.</li>
+      <li>Add a meta description and fix image alt text and empty headings.</li>
+    </ol>
+  </section>
+
+  <section class="good">
+    <h2>What’s working</h2>
+    <ul>
+      <li>Warm, friendly illustrations (the two kids, the heart mascot) suit a children’s-education brand.</li>
+      <li>The core idea (5 virtues: integrity, compassion, courage, respect, gratitude) is clear and meaningful.</li>
+      <li>Strong credibility signals: a psychologist quote, an educator quote, a supporter logo and a large wall of partner pre-school logos.</li>
+    </ul>
+  </section>
+
+
+  <section id="demo-logo-strip">
+    <h2>Demo: partner schools logo strip <span class="tag demo-tag">Layout demo</span></h2>
+    <p>Replaces the long “Select SSDB Schools” logo grid with two slowly moving rows. Hover to pause and see a logo in colour. The button opens the full list so parents can still find their school.</p>
+    <div class="marquee" id="row1"><div class="track"></div></div>
+    <div class="marquee reverse" id="row2"><div class="track"></div></div>
+    <div class="strip-actions">
+      <button class="see-all" id="seeAll" aria-expanded="false" aria-controls="logoGrid">See all partner schools</button>
+    </div>
+    <div class="logo-grid" id="logoGrid"></div>
+  </section>
+
+  <section>
+    <h2><span class="num">1</span>Fix outdated content <span class="tag high">Highest priority</span></h2>
+    <p>Several parts of the page look abandoned, which hurts trust more than anything else.</p>
+    <table>
+      <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>“Be sure to visit us <strong>in 2023</strong> for the full … website experience!”</td><td>Remove it, or replace it with a current message or a link to iamalittlebigvolunteer.com.</td></tr>
+        <tr><td>“Be a part of our <strong>February</strong> workshops” leads to “<strong>Registration is now closed</strong>”</td><td>Open new registration with dates, or change the button to “Join the waitlist” / “Get notified”.</td></tr>
+        <tr><td>Footer says “© 2023”</td><td>Update to the current year (or use an auto-updating year).</td></tr>
+        <tr><td>Student testimonials are all from <strong>2021</strong></td><td>Add newer testimonials, or remove the dates.</td></tr>
+        <tr><td>“In <strong>105</strong> select SSDB Pre-Schools”</td><td>Confirm the number is still accurate.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>Make the hero section clearer</h2>
+    <ul>
+      <li>There are <strong>two H1 headings</strong> (“Hi!” and “MINDFUL VIRTUES”). Use one H1 with a clear value statement, e.g. <em>“Helping children grow kindness, courage and gratitude — one virtue at a time.”</em></li>
+      <li>Visitors can’t tell <strong>who it’s for</strong> (parents? schools? teachers?) within 5 seconds. Add one line such as “Workshops and books for pre-schools and families in Singapore.”</li>
+      <li>The three small text links are thin, low-contrast and don’t look clickable. Make the main one a <strong>solid button</strong> (“Book a workshop”) and the second an outline button (“Get the books”).</li>
+      <li>The long psychologist quote in the hero competes with the headline. Move it down to the testimonials section.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>Showcase the 5 virtues properly</h2>
+    <p>The virtue images (Integrity, Compassion, Courage, Respect, Gratitude) exist but are tucked away. This is the core product — give it a dedicated section:</p>
+    <ul>
+      <li>Five cards in a row, each with an icon, the virtue name, one sentence and an example activity.</li>
+      <li>A short “How it works”, e.g. Workshop → Daily practice → Books at home.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>Restructure the page flow</h2>
+    <p>The current order jumps around (intro → outdated banner → closed registration → testimonials → contact → logos → books). Suggested order:</p>
+    <ol class="flow">
+      <li>Hero — headline, who it’s for, two buttons</li>
+      <li>The 5 Virtues</li>
+      <li>Programmes — workshops for schools and books for families (the book series is currently the very last line)</li>
+      <li>Social proof — partner school logos and educator / psychologist / student quotes</li>
+      <li>About / the team — who is behind this?</li>
+      <li>Newsletter signup and contact form</li>
+      <li>Footer — social links, address, email, privacy policy</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>Testimonials</h2>
+    <ul>
+      <li>The “What Educators Say” carousel shows one quote with a lot of empty white space and faint arrows. Show 2–3 quotes side by side instead of a slider.</li>
+      <li>Add photos, names and school names where permitted — real faces increase trust.</li>
+      <li>Testimonial text is light-blue italic on white and hard to read. Use darker text.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span>Accessibility &amp; SEO</h2>
+    <ul>
+      <li><strong>No meta description</strong> — search engines will pick random text. Add one of about 150 characters.</li>
+      <li><strong>Image alt text:</strong> about 25 images have none, and others use file names (e.g. <code>Untitled design.png</code>, <code>MV Logo (with tag) WHITE.png</code>). Replace with descriptions like “Mindful Virtues logo” or “Two children waving”.</li>
+      <li><strong>Six empty <code>&lt;h2&gt;</code> headings</strong> — remove them.</li>
+      <li>Several buttons and links have <strong>no text label</strong>, so screen readers announce nothing.</li>
+      <li><strong>Contrast:</strong> thin light text on bright blue (hero links, “We are proudly supported by”) is hard to read. Use a heavier weight or white / darker colours.</li>
+      <li><strong>Typos:</strong> “worksops” → “workshops”; “enquires” → “enquiries”.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">7</span>Performance</h2>
+    <ul>
+      <li>The page makes about 150 network requests and loads 40+ images. Compress the partner logos and use WebP where possible.</li>
+      <li>Lazy-load images below the fold.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">8</span>Navigation &amp; trust</h2>
+    <ul>
+      <li>The header has a navigation area but no visible menu items. Add a simple menu: <strong>Virtues · Workshops · Books · About · Contact</strong>.</li>
+      <li>Add an <strong>About Us</strong> section — parents and schools want to know who runs the programme.</li>
+      <li>Add social media links, an email address and a <strong>privacy policy</strong> (important, since the site collects parents’ contact details).</li>
+      <li>The contact form showed a loading spinner during review — check that it loads and submits correctly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">9</span>Mobile</h2>
+    <p>Most parents will visit on a phone. After making changes, check that the hero buttons are large enough to tap, the logo grid doesn’t become an endless scroll, and the illustration doesn’t push the headline off-screen.</p>
+  </section>
+
+</main>
+
+<footer>Independent review of the public home page of mindfulvirtues.com.</footer>
+<script>
+  /* Partner school logos (from the "Select SSDB Schools" section of mindfulvirtues.com).
+     Replace "Partner school N" with the school's name for better accessibility. */
+  const schools = [
+    { name: "Partner school 1", img: "https://static.wixstatic.com/media/fe2e73_665cb3a4b70c4cd4b13176e9e3d2d7be~mv2.png" },
+    { name: "Partner school 2", img: "https://static.wixstatic.com/media/fe2e73_4bcea10d9c944d99a023115891d4db77~mv2.png" },
+    { name: "Partner school 3", img: "https://static.wixstatic.com/media/fe2e73_c5db090ae8fc450582ee66cb0d2a60cc~mv2.png" },
+    { name: "Partner school 4", img: "https://static.wixstatic.com/media/fe2e73_a4e3cf6ac7ba492c896739672de372d1~mv2.png" },
+    { name: "Partner school 5", img: "https://static.wixstatic.com/media/fe2e73_7aacdb78072c451a935367af5ab82374~mv2.png" },
+    { name: "Partner school 6", img: "https://static.wixstatic.com/media/fe2e73_26f1d1e34ddd49a29c43aec65036ceed~mv2.png" },
+    { name: "Partner school 7", img: "https://static.wixstatic.com/media/fe2e73_f9411bb8d079480c8cc077520f4b93f9~mv2.png" },
+    { name: "Partner school 8", img: "https://static.wixstatic.com/media/fe2e73_6bffb9ef1069425f9499877ede8c50fd~mv2.png" },
+    { name: "Partner school 9", img: "https://static.wixstatic.com/media/fe2e73_871059f4cdd0442280587be4371012b4~mv2.png" },
+    { name: "Partner school 10", img: "https://static.wixstatic.com/media/fe2e73_2808b326ef634097965b70d8882ed880~mv2.png" },
+    { name: "Partner school 11", img: "https://static.wixstatic.com/media/fe2e73_52795d90e4bb4c278e9d953e21be41bc~mv2.png" },
+    { name: "Partner school 12", img: "https://static.wixstatic.com/media/fe2e73_700e8a5673724cfe8c9dcb138eb5b5e2~mv2.png" },
+    { name: "Partner school 13", img: "https://static.wixstatic.com/media/fe2e73_f3ded7cca4df42c0a25a36c2d052975d~mv2.png" },
+    { name: "Partner school 14", img: "https://static.wixstatic.com/media/fe2e73_25f1ab1a42c74e40bbacdf7977c9793d~mv2.png" },
+    { name: "Partner school 15", img: "https://static.wixstatic.com/media/fe2e73_802e6342f85e419d8b868988eb94f77f~mv2.png" },
+    { name: "Partner school 16", img: "https://static.wixstatic.com/media/fe2e73_e401b1f764774e63ae6176fecc19c2e2~mv2.png" },
+    { name: "Partner school 17", img: "https://static.wixstatic.com/media/fe2e73_75b27380a758494c82c345662239e704~mv2.png" },
+    { name: "Partner school 18", img: "https://static.wixstatic.com/media/fe2e73_7f01eb370948427ea6802f5375dbe83b~mv2.png" },
+    { name: "Partner school 19", img: "https://static.wixstatic.com/media/fe2e73_f59a4d117eb14089ab9bf6e24760e6be~mv2.png" },
+    { name: "Partner school 20", img: "https://static.wixstatic.com/media/fe2e73_4bdc80ae35164460b63ea83013f8dd58~mv2.png" },
+    { name: "Partner school 21", img: "https://static.wixstatic.com/media/fe2e73_8d1ffd23640547ea90231daef12bd778~mv2.png" },
+    { name: "Partner school 22", img: "https://static.wixstatic.com/media/fe2e73_be62f4a89ba449c4a642a85f9ceba697~mv2.png" },
+    { name: "Partner school 23", img: "https://static.wixstatic.com/media/fe2e73_fb2bee043b8e4a5fb5931aa974639574~mv2.png" },
+    { name: "Partner school 24", img: "https://static.wixstatic.com/media/fe2e73_95a2fc692a7c4d95bccc7f09ec6877bc~mv2.png" },
+    { name: "Partner school 25", img: "https://static.wixstatic.com/media/fe2e73_428c68b2943b4a35ac7c1e67d853b1f0~mv2.png" }
+  ];
+
+  function card(s, decorative) {
+    const el = document.createElement("div");
+    el.className = "logo";
+    if (decorative) el.setAttribute("aria-hidden", "true");
+    const img = document.createElement("img");
+    img.src = s.img; img.alt = decorative ? "" : s.name;
+    el.appendChild(img);
+    return el;
+  }
+  const half = Math.ceil(schools.length / 2);
+  [["row1", schools.slice(0, half)], ["row2", schools.slice(half)]].forEach(([id, list]) => {
+    const track = document.querySelector("#" + id + " .track");
+    list.forEach(s => track.appendChild(card(s, false)));
+    list.forEach(s => track.appendChild(card(s, true)));  // copy for the seamless loop
+  });
+  const grid = document.getElementById("logoGrid");
+  schools.forEach(s => grid.appendChild(card(s, false)));
+  const btn = document.getElementById("seeAll");
+  btn.addEventListener("click", () => {
+    const open = grid.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+    btn.textContent = open ? "Hide full list" : "See all partner schools";
+  });
+</script>
+</body>
+</html>
