@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Schools Logo Strip — Demo</title>
+<style>
+  :root {
+    --blue: #3d8be8;
+    --blue-dark: #2563c4;
+    --ink: #24303d;
+    --muted: #6b7785;
+    --line: #e6ebf1;
+    --logo-h: 64px;      /* every logo gets the same height */
+    --speed: 45s;        /* time for one full loop — bigger = slower */
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Poppins, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: #fff; }
+
+  .note { background: #fff7e6; border-bottom: 1px solid #f3dfb5; color: #7a5410; font-size: 14px; padding: 10px 20px; text-align: center; }
+
+  /* Fake surrounding page so the strip is seen in context */
+  .band { background: linear-gradient(135deg, #3d8be8, #5aa8f0); height: 120px; }
+  .band.bottom { background: #1f3550; height: 70px; color: #c9d4e2; font-size: 13px; display: flex; align-items: center; justify-content: flex-end; padding: 0 32px; }
+
+  section.partners { padding: 56px 0 48px; }
+  .partners h2 { margin: 0 0 6px; padding: 0 32px; color: var(--blue); font-size: 26px; font-weight: 600; }
+  .partners p.sub { margin: 0 0 32px; padding: 0 32px; color: var(--muted); }
+
+  /* ---------- the moving strip ---------- */
+  .marquee {
+    position: relative;
+    overflow: hidden;
+    padding: 10px 0;
+    /* soft fade at both edges */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    gap: 28px;
+    animation: scroll var(--speed) linear infinite;
+  }
+  .marquee.reverse .track { animation-direction: reverse; }
+  .marquee:hover .track { animation-play-state: paused; }   /* pause on hover */
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 14px)); } }
+
+  .logo {
+    flex: none;
+    height: calc(var(--logo-h) + 28px);
+    min-width: 170px;
+    padding: 14px 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    filter: grayscale(1); opacity: .65;
+    transition: filter .3s, opacity .3s, transform .3s, box-shadow .3s;
+  }
+  .logo:hover { filter: none; opacity: 1; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(30, 60, 110, .12); }
+  .logo img { height: var(--logo-h); width: auto; max-width: 180px; object-fit: contain; }
+  /* placeholder "logo" until real image files are added */
+  .logo .ph { font-weight: 700; font-size: 17px; line-height: 1.15; text-align: center; max-width: 160px; }
+  .logo .ph small { display: block; font-weight: 500; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; margin-top: 3px; }
+
+  .marquee + .marquee { margin-top: 18px; }
+
+  /* "See all" button + full grid */
+  .actions { text-align: center; margin-top: 36px; }
+  button.see-all {
+    font: inherit; font-size: 15px; font-weight: 500; color: #fff; background: var(--blue);
+    border: 0; border-radius: 999px; padding: 12px 28px; cursor: pointer; transition: background .2s;
+  }
+  button.see-all:hover { background: var(--blue-dark); }
+  .grid {
+    display: none; max-width: 1100px; margin: 32px auto 0; padding: 0 32px;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px;
+  }
+  .grid.open { display: grid; }
+  .grid .logo { filter: none; opacity: 1; min-width: 0; }
+
+  /* respect users who turn off motion: show a static, scrollable row instead */
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+    .marquee { overflow-x: auto; }
+  }
+  @media (max-width: 600px) {
+    :root { --logo-h: 48px; --speed: 35s; }
+    .logo { min-width: 130px; padding: 10px 14px; }
+    .partners h2, .partners p.sub { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="note">Demo only: the partner school logos from mindfulvirtues.com in a moving strip. The live website hasn't been changed.</div>
+
+<div class="band"></div>
+
+<section class="partners" aria-labelledby="partners-title">
+  <h2 id="partners-title">Select SSDB Schools</h2>
+  <p class="sub">In 105 select SSDB pre-schools islandwide</p>
+
+  <div class="marquee" id="row1"><div class="track"></div></div>
+  <div class="marquee reverse" id="row2"><div class="track"></div></div>
+
+  <div class="actions">
+    <button class="see-all" id="seeAll" aria-expanded="false" aria-controls="grid">See all partner schools</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="band bottom">© 2026 by Mindful Virtues Pte Ltd</div>
+
+<script>
+  /*
+    Partner school logos (taken from the "Select SSDB Schools" section of mindfulvirtues.com).
+    Add or remove entries here. Replace "Partner school N" with the school's name for better accessibility.
+  */
+  const schools = [
+    { name: "Partner school 1", img: "https://static.wixstatic.com/media/fe2e73_665cb3a4b70c4cd4b13176e9e3d2d7be~mv2.png" },
+    { name: "Partner school 2", img: "https://static.wixstatic.com/media/fe2e73_4bcea10d9c944d99a023115891d4db77~mv2.png" },
+    { name: "Partner school 3", img: "https://static.wixstatic.com/media/fe2e73_c5db090ae8fc450582ee66cb0d2a60cc~mv2.png" },
+    { name: "Partner school 4", img: "https://static.wixstatic.com/media/fe2e73_a4e3cf6ac7ba492c896739672de372d1~mv2.png" },
+    { name: "Partner school 5", img: "https://static.wixstatic.com/media/fe2e73_7aacdb78072c451a935367af5ab82374~mv2.png" },
+    { name: "Partner school 6", img: "https://static.wixstatic.com/media/fe2e73_26f1d1e34ddd49a29c43aec65036ceed~mv2.png" },
+    { name: "Partner school 7", img: "https://static.wixstatic.com/media/fe2e73_f9411bb8d079480c8cc077520f4b93f9~mv2.png" },
+    { name: "Partner school 8", img: "https://static.wixstatic.com/media/fe2e73_6bffb9ef1069425f9499877ede8c50fd~mv2.png" },
+    { name: "Partner school 9", img: "https://static.wixstatic.com/media/fe2e73_871059f4cdd0442280587be4371012b4~mv2.png" },
+    { name: "Partner school 10", img: "https://static.wixstatic.com/media/fe2e73_2808b326ef634097965b70d8882ed880~mv2.png" },
+    { name: "Partner school 11", img: "https://static.wixstatic.com/media/fe2e73_52795d90e4bb4c278e9d953e21be41bc~mv2.png" },
+    { name: "Partner school 12", img: "https://static.wixstatic.com/media/fe2e73_700e8a5673724cfe8c9dcb138eb5b5e2~mv2.png" },
+    { name: "Partner school 13", img: "https://static.wixstatic.com/media/fe2e73_f3ded7cca4df42c0a25a36c2d052975d~mv2.png" },
+    { name: "Partner school 14", img: "https://static.wixstatic.com/media/fe2e73_25f1ab1a42c74e40bbacdf7977c9793d~mv2.png" },
+    { name: "Partner school 15", img: "https://static.wixstatic.com/media/fe2e73_802e6342f85e419d8b868988eb94f77f~mv2.png" },
+    { name: "Partner school 16", img: "https://static.wixstatic.com/media/fe2e73_e401b1f764774e63ae6176fecc19c2e2~mv2.png" },
+    { name: "Partner school 17", img: "https://static.wixstatic.com/media/fe2e73_75b27380a758494c82c345662239e704~mv2.png" },
+    { name: "Partner school 18", img: "https://static.wixstatic.com/media/fe2e73_7f01eb370948427ea6802f5375dbe83b~mv2.png" },
+    { name: "Partner school 19", img: "https://static.wixstatic.com/media/fe2e73_f59a4d117eb14089ab9bf6e24760e6be~mv2.png" },
+    { name: "Partner school 20", img: "https://static.wixstatic.com/media/fe2e73_4bdc80ae35164460b63ea83013f8dd58~mv2.png" },
+    { name: "Partner school 21", img: "https://static.wixstatic.com/media/fe2e73_8d1ffd23640547ea90231daef12bd778~mv2.png" },
+    { name: "Partner school 22", img: "https://static.wixstatic.com/media/fe2e73_be62f4a89ba449c4a642a85f9ceba697~mv2.png" },
+    { name: "Partner school 23", img: "https://static.wixstatic.com/media/fe2e73_fb2bee043b8e4a5fb5931aa974639574~mv2.png" },
+    { name: "Partner school 24", img: "https://static.wixstatic.com/media/fe2e73_95a2fc692a7c4d95bccc7f09ec6877bc~mv2.png" },
+    { name: "Partner school 25", img: "https://static.wixstatic.com/media/fe2e73_428c68b2943b4a35ac7c1e67d853b1f0~mv2.png" }
+  ];
+
+  function card(s, decorative) {
+    const el = document.createElement("div");
+    el.className = "logo";
+    if (decorative) el.setAttribute("aria-hidden", "true");
+    if (s.img) {
+      const img = document.createElement("img");
+      img.src = s.img; img.alt = decorative ? "" : s.name; img.loading = "lazy";
+      el.appendChild(img);
+    } else {
+      el.innerHTML = '<div class="ph" style="color:' + s.color + '">' + s.name + '<small>' + s.tag + '</small></div>';
+      if (!decorative) el.setAttribute("aria-label", s.name);
+    }
+    return el;
+  }
+
+  // Split the list across two rows; each row's items are repeated twice for a seamless loop.
+  const half = Math.ceil(schools.length / 2);
+  [["row1", schools.slice(0, half)], ["row2", schools.slice(half)]].forEach(([id, list]) => {
+    const track = document.querySelector("#" + id + " .track");
+    list.forEach(s => track.appendChild(card(s, false)));
+    list.forEach(s => track.appendChild(card(s, true)));   // copy for the loop, hidden from screen readers
+  });
+
+  // Full grid behind the "See all" button
+  const grid = document.getElementById("grid");
+  schools.forEach(s => grid.appendChild(card(s, false)));
+  const btn = document.getElementById("seeAll");
+  btn.addEventListener("click", () => {
+    const open = grid.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+    btn.textContent = open ? "Hide full list" : "See all partner schools";
+  });
+</script>
+</body>
+</html>
