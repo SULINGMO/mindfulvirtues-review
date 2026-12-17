@@ -103,7 +103,7 @@
   .mascot-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; animation: bob 4s ease-in-out infinite; }
   .mascot:nth-of-type(2n) .mascot-btn { animation-delay: -2s; }
   @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-  .mascot-btn img { width: var(--w); height: auto; transition: transform .7s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 6px 10px rgba(0,0,0,.12)); }
+  .mascot .mascot-btn img { width: var(--w); max-width: none; height: auto; transition: transform .7s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 6px 10px rgba(0,0,0,.12)); }
   .mascot.open .mascot-btn img { transform: rotateY(360deg); }
   @media (hover: hover) { .mascot:hover .mascot-btn img { transform: rotateY(360deg); } }
   .mascot-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 12px; }
