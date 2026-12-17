@@ -103,14 +103,15 @@
   .virtues .wrap { max-width: 1240px; }
   .virtues .hint { text-align: center; margin: -20px 0 30px; font-size: 15px; font-weight: 500; }
   .virtue-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
-  .flip { --accent: var(--blue); perspective: 1200px; height: 470px; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; text-align: left; }
+  .flip { --accent: var(--blue); perspective: 1200px; height: 400px; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; text-align: left; }
   .flip-inner { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
   .flip.flipped .flip-inner { transform: rotateY(180deg); }
   @media (hover: hover) { .flip:hover .flip-inner { transform: rotateY(180deg); } }
   .flip:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 22px; }
   .face { position: absolute; inset: 0; border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
   .front { background: #fff; box-shadow: 0 8px 24px rgba(41,171,226,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px 14px; border-top: 6px solid var(--accent); }
-  .front img { height: 150px; width: auto; object-fit: contain; margin-bottom: 20px; }
+  .front img { height: 170px; width: auto; object-fit: contain; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .front h3 { margin: 0; font: 800 22px Montserrat, Arial, sans-serif; color: var(--navy); }
   .front .val { margin-top: 6px; font-size: 14px; font-weight: 500; color: var(--accent); }
   .front .tap { margin-top: 22px; font-size: 12px; font-weight: 500; color: #8a9aa8; display: inline-flex; align-items: center; gap: 6px; }
@@ -217,7 +218,7 @@
     .hi .wrap { grid-template-columns: 1fr; gap: 10px; }
     .hi h2 { font-size: 64px; }
     .virtue-row { grid-template-columns: repeat(3, 1fr); }
-    .flip { height: 430px; }
+    .flip { height: 420px; }
     .books .panel { grid-template-columns: 1fr; padding: 32px 24px; text-align: center; }
     .books img { max-width: 320px; margin: 0 auto; }
     .lead-quotes { grid-template-columns: 1fr; }
@@ -298,36 +299,34 @@
 <!-- ================= FIVE VIRTUES ================= -->
 <section class="virtues" id="virtues" aria-label="The five core virtues">
   <div class="wrap">
-    <h2 class="section-title center">Our Five Core Virtues</h2>
-    <p class="hint">Each virtue is paired with a value. Flip a card to find out more.</p>
     <div class="virtue-row">
       <div class="flip v-integrity" tabindex="0">
         <div class="flip-inner">
-          <div class="face front"><img src="https://static.wixstatic.com/media/fe2e73_50d98599870242a8b6df94853f38a11f~mv2.png" alt=""><h3>Integrity</h3><div class="val">Value: Excellence</div><div class="tap">↻ Tap or hover to flip</div></div>
+          <div class="face front"><img src="https://static.wixstatic.com/media/fe2e73_50d98599870242a8b6df94853f38a11f~mv2.png" alt=""><span class="sr-only">Integrity</span></div>
           <div class="face back"><div class="pair"><img src="https://static.wixstatic.com/media/fe2e73_50d98599870242a8b6df94853f38a11f~mv2.png" alt="">Integrity <span>Excellence</span></div><p class="meaning">Always doing the right thing, even when no one is watching us.</p><ul><li>We act with honesty and transparency in all that we do.</li><li>We hold ourselves to the highest standards, taking pride in our work and learning from our mistakes.</li><li>We contribute to a culture of trust and ethical conduct, inspiring others by example.</li></ul></div>
         </div>
       </div>
       <div class="flip v-compassion" tabindex="0">
         <div class="flip-inner">
-          <div class="face front"><img src="https://static.wixstatic.com/media/fe2e73_e684d263cc3d4ae0850fa9d3e61331f7~mv2.png" alt=""><h3>Compassion</h3><div class="val">Value: Service</div><div class="tap">↻ Tap or hover to flip</div></div>
+          <div class="face front"><img src="https://static.wixstatic.com/media/fe2e73_e684d263cc3d4ae0850fa9d3e61331f7~mv2.png" alt=""><span class="sr-only">Compassion</span></div>
           <div class="face back"><div class="pair"><img src="https://static.wixstatic.com/media/fe2e73_e684d263cc3d4ae0850fa9d3e61331f7~mv2.png" alt="">Compassion <span>Service</span></div><p class="meaning">Helping others when we see them in need.</p><ul><li>We put people at the centre of our actions, taking time to understand their needs.</li><li>We strive to surpass expectations, balancing short- and long-term solutions for the common good.</li><li>We serve with empathy, kindness, and a genuine desire to uplift those around us.</li></ul></div>
         </div>
       </div>
       <div class="flip v-courage" tabindex="0">
         <div class="flip-inner">
-          <div class="face front"><img src="https://static.wixstatic.com/media/fe2e73_dd93fbcc6605409a85a837c20e9a0cf7~mv2.png" alt=""><h3>Courage</h3><div class="val">Value: Resilience</div><div class="tap">↻ Tap or hover to flip</div></div>
+          <div class="face front"><img src="https://static.wixstatic.com/media/fe2e73_dd93fbcc6605409a85a837c20e9a0cf7~mv2.png" alt=""><span class="sr-only">Courage</span></div>
           <div class="face back"><div class="pair"><img src="https://static.wixstatic.com/media/fe2e73_dd93fbcc6605409a85a837c20e9a0cf7~mv2.png" alt="">Courage <span>Resilience</span></div><p class="meaning">Trying something new or difficult, even when we feel shy or afraid.</p><ul><li>We face challenges with a can-do attitude, embracing change and uncertainty.</li><li>We are willing to be emotionally vulnerable, building authentic connections and trust.</li><li>We recover quickly from setbacks, take responsibility, and persist in the face of adversity.</li></ul></div>
         </div>
       </div>
       <div class="flip v-respect" tabindex="0">
         <div class="flip-inner">
-          <div class="face front"><img src="https://static.wixstatic.com/media/fe2e73_845dc95802704e2ca986976b2c5399d1~mv2.png" alt=""><h3>Respect</h3><div class="val">Value: Inclusiveness</div><div class="tap">↻ Tap or hover to flip</div></div>
+          <div class="face front"><img src="https://static.wixstatic.com/media/fe2e73_845dc95802704e2ca986976b2c5399d1~mv2.png" alt=""><span class="sr-only">Respect</span></div>
           <div class="face back"><div class="pair"><img src="https://static.wixstatic.com/media/fe2e73_845dc95802704e2ca986976b2c5399d1~mv2.png" alt="">Respect <span>Inclusiveness</span></div><p class="meaning">Treating others with care, even when they are different from us.</p><ul><li>We value every person’s contribution and seek out diverse perspectives.</li><li>We build trust through open, honest communication and collaboration.</li><li>We put shared interests ahead of individual ones, fostering inclusion and belonging.</li></ul></div>
         </div>
       </div>
       <div class="flip v-gratitude" tabindex="0">
         <div class="flip-inner">
-          <div class="face front"><img src="https://static.wixstatic.com/media/fe2e73_a4a2b5e275b44e948f18661303e0d04b~mv2.png" alt=""><h3>Gratitude</h3><div class="val">Value: Stewardship</div><div class="tap">↻ Tap or hover to flip</div></div>
+          <div class="face front"><img src="https://static.wixstatic.com/media/fe2e73_a4a2b5e275b44e948f18661303e0d04b~mv2.png" alt=""><span class="sr-only">Gratitude</span></div>
           <div class="face back"><div class="pair"><img src="https://static.wixstatic.com/media/fe2e73_a4a2b5e275b44e948f18661303e0d04b~mv2.png" alt="">Gratitude <span>Stewardship</span></div><p class="meaning">Always giving thanks for all the things we get, and all the things we get to share with others.</p><ul><li>We are passionate about leaving things better than we found them.</li><li>We cherish and protect our reputation and legacy, valuing sustainable progress.</li><li>We express thanks for every opportunity and support, sharing our resources generously.</li></ul></div>
         </div>
       </div>
