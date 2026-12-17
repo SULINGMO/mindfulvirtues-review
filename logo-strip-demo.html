@@ -152,7 +152,7 @@
     if (decorative) el.setAttribute("aria-hidden", "true");
     if (s.img) {
       const img = document.createElement("img");
-      img.src = s.img; img.alt = decorative ? "" : s.name; img.loading = "lazy";
+      img.src = s.img; img.alt = decorative ? "" : s.name;
       el.appendChild(img);
     } else {
       el.innerHTML = '<div class="ph" style="color:' + s.color + '">' + s.name + '<small>' + s.tag + '</small></div>';
