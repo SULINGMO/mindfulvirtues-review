@@ -150,9 +150,9 @@
   .on-blue-source { color: #fff; }
   .on-blue-source img { height: 46px; background: #fff; border-radius: 10px; padding: 4px 8px; }
   /* Educators: wall of quotes */
-  .quote-wall { columns: 3; column-gap: 22px; }
-  .qcard { break-inside: avoid; margin: 0 0 22px; background: var(--card); border-radius: 20px; padding: 26px 24px 22px; position: relative; transition: transform .25s, box-shadow .25s; }
-  .qcard:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(14,46,71,.1); }
+  .quote-wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .qcard { margin: 0; background: var(--card); border-radius: 20px; padding: 26px 24px 22px; border: 2px solid transparent; transition: box-shadow .25s, border-color .25s; }
+  .quote-wall .qcard:hover { border-color: rgba(41,171,226,.35); box-shadow: 0 10px 26px rgba(14,46,71,.08); }
   .qcard::before { content: "“"; display: block; font: 800 54px/0.8 Georgia, serif; color: var(--blue); margin-bottom: 4px; }
   .qcard p { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--ink); font-weight: 400; }
   /* Students: moving strip of quotes */
@@ -162,7 +162,6 @@
   @keyframes scrollq { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 11px)); } }
   .quote-strip:hover .qtrack, .quote-strip:focus-within .qtrack { animation-play-state: paused; }
   .quote-strip .qcard { width: 340px; flex: none; margin: 0; background: #fff; }
-  .quote-strip .qcard:hover { transform: translateY(-4px); }
 
   /* ---------- Partner schools ---------- */
   .schools { padding-bottom: 70px; }
@@ -224,7 +223,7 @@
   }
 
   /* ---------- Tablet / mobile ---------- */
-  @media (max-width: 1100px) { .quote-wall { columns: 2; } }
+  @media (max-width: 1100px) { .quote-wall { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 900px) {
     :root { --section: 60px; }
     body { background-attachment: scroll; }
@@ -252,7 +251,7 @@
     .featured { padding: 70px 24px 28px; }
     .featured .qmark { left: 20px; top: -6px; font-size: 110px; }
     .featured blockquote { font-size: 18px; }
-    .quote-wall { columns: 1; }
+    .quote-wall { grid-template-columns: 1fr; }
     .quote-strip .qcard { width: 280px; }
     .source { align-items: flex-start; font-size: 14px; }
     .marquee { --logo-h: 64px; --speed: 50s; }
